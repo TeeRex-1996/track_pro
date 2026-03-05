@@ -1,15 +1,16 @@
 import { createContext, Reducer, useEffect, useReducer } from "react";
 import { initialState, loginReducer } from "../reducers/LoginReducer";
-import { AuthAction, AuthActionType, AuthContextType, AuthState, User } from "../types/auth";
+import { AuthAction, AuthActionType, AuthContextType, User } from "../types/auth";
 import { TOKEN_EXPIRY_MS } from "../types/constants";
 export const LoginContext = createContext<AuthContextType>({
   user: null,
   isAuthenticated: false,
-  login: () => {},
-  logout: () => {},
+  login: () => { },
+  logout: () => { },
+  role: ""
 });
 
-const AuthContext : React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const AuthContext: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(loginReducer, initialState);
   useEffect(() => {
     const user = localStorage.getItem("user");
@@ -22,10 +23,10 @@ const AuthContext : React.FC<{ children: React.ReactNode }> = ({ children }) => 
     }
   }, []);
 
-  const login = (user :User, token : string) => {
+  const login = (user: User, token: string) => {
     localStorage.setItem("user", JSON.stringify(user));
     localStorage.setItem("token", token);
-    localStorage.setItem("expiry",(Date.now() + TOKEN_EXPIRY_MS).toString());
+    localStorage.setItem("expiry", (Date.now() + TOKEN_EXPIRY_MS).toString());
     dispatch({ type: AuthActionType.LOGIN, payload: user });
   };
 
@@ -41,6 +42,7 @@ const AuthContext : React.FC<{ children: React.ReactNode }> = ({ children }) => 
         isAuthenticated: state.isAuthenticated,
         login,
         logout,
+        role: state.user?.role || "",
       }}
     >
       {children}

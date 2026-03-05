@@ -1,12 +1,12 @@
 import { NavLink } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import { LoginContext } from "../context/AuthContext"; 
+import { LoginContext } from "../context/AuthContext";
 import { useContext } from "react";
 const Navbar = () => {
-  const {logout : logoutUser , disaptch, isAuthenticated} = useContext(LoginContext)
+  const { logout: logoutUser, isAuthenticated } = useContext(LoginContext)
   const navigate = useNavigate();
   const logout = () => {
-    disaptch(logoutUser())
+    logoutUser()
     navigate('/logout')
   };
   return (
@@ -18,11 +18,11 @@ const Navbar = () => {
         ></img>
       </h1>
       <div className="space-x-4">
-         {isAuthenticated && (
-        <NavLink to="/home" className="hover:text-blue-400">
-          Home
-        </NavLink>
-         )}
+        {isAuthenticated && (
+          <NavLink to="/home" className="hover:text-blue-400">
+            Home
+          </NavLink>
+        )}
         {!isAuthenticated && (
           <NavLink to="/login" className="hover:text-blue-400">
             Login

@@ -7,6 +7,14 @@
       "password": "123",
       "role": "manager",
       "phone": "9898982933"
+    },
+    {
+      "id": "",
+      "fullname": "Shubham",
+      "email": "test1@gmail.com",
+      "password": "123",
+      "role": "employee",
+      "phone": "9876554685"
     }
   ],
   "tiles": [
@@ -25,7 +33,7 @@
       "id": "2",
       "title": "View Employees",
       "desc": "See list of employees with their details",
-      "img": "/view.jpg",
+      "img": "/view_emp.png",
       "link": "/view-employees",
       "roles": [
         "employee",
@@ -37,7 +45,7 @@
       "id": "3",
       "title": "Manage Employees",
       "desc": "Edit or Remove employee information as needed",
-      "img": "/manage_emp.jpg",
+      "img": "/manage_emp.png",
       "link": "/manage-employees",
       "roles": [
         "manager",

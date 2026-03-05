@@ -43,7 +43,7 @@ const Login = () => {
       } else {
         Swal.fire({
           title: "Error!",
-          text: "Something Went Wrong!",
+          text: "Please Enter correct Email Id and Password!",
           icon: "error",
         });
       }
@@ -58,6 +58,10 @@ const Login = () => {
   useEffect(() => {
     if (isAuthenticated) {
       navigate("/home", { replace: true });
+      // window.history.replaceState(null, "", "/home")
+      // window.onpopstate = () => {
+      //   window.history.go(1)
+      // }
     }
   }, [isAuthenticated]);
   return (
