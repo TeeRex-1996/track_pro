@@ -6,6 +6,7 @@ import Login from "./pages/Login";
 import Home from "./pages/Home";
 import ValidatedRoute from "./components/ValidatedRoute";
 import AuthContext from "./context/AuthContext";
+import AddEmployee from "./components/AddEmployee";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route path="/login" element={<Login />}></Route>
           <Route element={<ValidatedRoute />}>
             <Route path="/home" element={<Home></Home>}></Route>
+            <Route path="/add-employee" element={<AddEmployee />}></Route>
           </Route>
         </Routes>
       </AuthContext>
